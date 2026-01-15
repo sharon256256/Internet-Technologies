@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form</title>
+</head>
+<body>
+
+<form>
+    Name:
+    <input type="text" id="name"><br><br>
+
+    Age:
+    <input type="text" id="age"><br><br>
+
+    Skills:<br>
+    <input type="checkbox" id="python"> Python<br>
+    <input type="checkbox" id="javascript"> JavaScript<br><br>
+
+    <input type="button" value="Submit" onclick="show()">
+</form>
+
+<p id="output"></p>
+
+<script>
+    function show() {
+        var name = document.getElementById("name").value;
+        var age = document.getElementById("age").value;
+
+        var skill = "";
+
+        if (document.getElementById("python").checked) {
+            skill = "Python";
+        }
+
+        if (document.getElementById("javascript").checked) {
+            if (skill != "") {
+                skill = skill + " and JavaScript";
+            } else {
+                skill = "JavaScript";
+            }
+        }
+
+        document.getElementById("output").innerHTML =
+            "My name is " + name + ". I am " + age +
+            " years old and can code in " + skill;
+    }
+</script>
+
+
+</body>
+</html>
